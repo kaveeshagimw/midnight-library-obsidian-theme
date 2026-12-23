@@ -4,6 +4,8 @@ A sophisticated, reading-focused theme for [Obsidian](https://obsidian.md). It h
 
 ![Midnight Library](./images/gallery-reading.png)
 
+![Midnight Library in light mode](./images/gallery-light-reading.png)
+
 <details>
 <summary>More screenshots</summary>
 
@@ -22,6 +24,18 @@ A sophisticated, reading-focused theme for [Obsidian](https://obsidian.md). It h
 **Graph view: the index of the library**
 
 ![Graph view: the index of the library](./images/gallery-graph.png)
+
+**Light mode: headings and extracts**
+
+![Light mode: headings and extracts](./images/gallery-light-extracts.png)
+
+**Light mode: lists, table, code and callouts**
+
+![Light mode: lists, table, code and callouts](./images/gallery-light-tables.png)
+
+**Light mode: graph view**
+
+![Light mode: graph view](./images/gallery-light-graph.png)
 
 </details>
 

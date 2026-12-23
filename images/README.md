@@ -8,6 +8,10 @@
 | `gallery-tables.png` | Dark: lists, checklist, table, code, footnote. |
 | `gallery-callouts.png` | Dark: bookplate and reading callouts. |
 | `gallery-graph.png` | Dark: graph view in the gilt frame. |
+| `gallery-light-reading.png` | Light: title, properties, prose, H1 and H2, bookmark ribbon. |
+| `gallery-light-extracts.png` | Light: minor headings and two extracts on cream (Live Preview). |
+| `gallery-light-tables.png` | Light: checklist, table, code, footnote, bookplate callouts. |
+| `gallery-light-graph.png` | Light: graph view in the gilt frame. |
 
 Raw captures (`Screenshot *.png`) are git-ignored; only renamed copies are
 committed.
