@@ -2,6 +2,10 @@
 
 A sophisticated, reading-focused theme for [Obsidian](https://obsidian.md). It has dark espresso surfaces, burgundy and antique gold accents, and elegant serif type that's easy on the eyes after dark. Blockquotes look like passages cut from old books.
 
+Midnight Library is free and always will be. If it has made your vault a nicer place to think, you can [buy me a coffee](https://buymeacoffee.com/kaveeshaonobsidian). It helps me keep this theme working as Obsidian changes, and make the next one.
+
+<a href="https://www.buymeacoffee.com/kaveeshaonobsidian"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" width="217" height="60"></a>
+
 ![Midnight Library](./images/gallery-reading.png)
 
 ![Midnight Library in light mode](./images/gallery-light-reading.png)
@@ -122,10 +126,6 @@ The theme bundles no fonts and fetches nothing. It uses the first of these that 
 - **Small print and code:** **IBM Plex Mono**, JetBrains Mono, Cascadia Mono or Consolas
 
 All the bold faces are free, and the theme looks best with them installed.
-
-## Support
-
-Midnight Library is free and always will be. If it has made your vault a nicer place to think, you can [buy me a coffee](https://buymeacoffee.com/kaveeshaonobsidian). It helps me keep this theme working as Obsidian changes, and make the next one.
 
 ## Licence
 
