@@ -1,0 +1,39 @@
+name: Release
+
+# Obsidian installs a theme by downloading manifest.json and theme.css from the
+# GitHub release whose tag matches the version in manifest.json. This builds
+# that release automatically when a version tag is pushed.
+
+on:
+  push:
+    tags:
+      - '[0-9]+.[0-9]+.[0-9]+'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Tag must match the manifest version
+        run: |
+          tag="${GITHUB_REF#refs/tags/}"
+          version=$(python3 -c "import json;print(json.load(open('manifest.json'))['version'])")
+          if [ "$tag" != "$version" ]; then
+            echo "::error::Tag '$tag' does not match manifest version '$version'."
+            exit 1
+          fi
+          echo "Releasing $version"
+
+      - name: Create the release with the required attachments
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="${GITHUB_REF#refs/tags/}"
+          gh release create "$tag" \
+            --title "$tag" \
+            --generate-notes \
+            theme.css manifest.json

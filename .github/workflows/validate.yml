@@ -1,0 +1,108 @@
+name: Validate theme
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Required files are present
+        run: |
+          status=0
+          for f in theme.css manifest.json README.md LICENSE; do
+            if [ -f "$f" ]; then
+              echo "found    $f"
+            else
+              echo "::error::Missing required file: $f"
+              status=1
+            fi
+          done
+          if ! ls images/*.png >/dev/null 2>&1; then
+            echo "::warning::No screenshot in images/. The community directory requires one (512x288 recommended)."
+          fi
+          exit $status
+
+      - name: manifest.json is valid and complete
+        run: |
+          python3 - <<'PY'
+          import json, re, sys
+
+          fail = []
+          with open("manifest.json", encoding="utf-8") as fh:
+              m = json.load(fh)
+
+          for key in ("name", "version", "minAppVersion", "author"):
+              if not str(m.get(key, "")).strip():
+                  fail.append(f"manifest.json is missing required field {key!r}")
+
+          version = str(m.get("version", ""))
+          if version and not re.fullmatch(r"\d+\.\d+\.\d+", version):
+              fail.append(f"version must be x.y.z, found {version!r}")
+
+          name = str(m.get("name", ""))
+          if re.search(r"\btheme\b", name, re.I):
+              fail.append(f"theme names may not contain the word 'Theme': {name!r}")
+          if re.search(r"obsi", name, re.I):
+              fail.append(f"theme names may not contain 'Obsidian' or variants: {name!r}")
+
+          if "YOUR-GITHUB-USERNAME" in str(m.get("authorUrl", "")):
+              fail.append("authorUrl still holds the placeholder value")
+
+          for problem in fail:
+              print(f"::error::{problem}")
+          print(f"manifest ok: {name} {version}" if not fail else "")
+          sys.exit(1 if fail else 0)
+          PY
+
+      - name: No remote assets, and CSS is well formed
+        run: |
+          python3 - <<'PY'
+          import re, sys
+
+          with open("theme.css", encoding="utf-8") as fh:
+              css = fh.read()
+          lines = css.splitlines()
+
+          fail = []
+          remote = re.compile(
+              r"""@import\s+url\(|url\(\s*["']?https?://|src:\s*url\(\s*["']?https?://""")
+          for n, line in enumerate(lines, 1):
+              if remote.search(line):
+                  fail.append(f"theme.css:{n} loads a remote asset; all assets must be bundled")
+
+          for n, line in enumerate(lines, 1):
+              if "!important" in line:
+                  print(f"::warning file=theme.css,line={n}::!important stops users "
+                        f"overriding the theme with snippets")
+
+          opened, closed = css.count("{"), css.count("}")
+          if opened != closed:
+              fail.append(f"unbalanced braces in theme.css: {opened} '{{' vs {closed} '}}'")
+
+          if ".theme-dark" not in css:
+              fail.append("theme.css has no .theme-dark block")
+          if ".theme-light" not in css:
+              print("::warning file=theme.css::no .theme-light block; light mode is unsupported")
+
+          for problem in fail:
+              print(f"::error::{problem}")
+          print(f"css ok: {len(lines)} lines" if not fail else "")
+          sys.exit(1 if fail else 0)
+          PY
+
+      - name: Release tag matches manifest version
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          tag="${GITHUB_REF#refs/tags/}"
+          version=$(python3 -c "import json;print(json.load(open('manifest.json'))['version'])")
+          if [ "$tag" != "$version" ]; then
+            echo "::error::Tag '$tag' does not match manifest version '$version'. Obsidian requires them to match exactly."
+            exit 1
+          fi
+          echo "tag $tag matches manifest version"
