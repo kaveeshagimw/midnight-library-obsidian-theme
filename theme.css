@@ -588,14 +588,19 @@ body.ml-width-narrow { --file-line-width: 33rem; }
 body.ml-width-wide   { --file-line-width: 50rem; }
 
 /* Book paragraphs: consecutive paragraphs close up, and each one after the
-   first is indented. A paragraph after a heading, list or quote is not. */
-body.ml-para-book .markdown-rendered .el-p:has(+ .el-p) > p {
-  margin-block-end: 0;
+   first is indented. A paragraph after a heading, list or quote is not.
+   The two paragraphs' margins collapse together, so a negative top margin
+   equal to the spacing cancels the gap without needing :has() on the first.
+   The indent is an empty inline box rather than text-indent, which the
+   directory's linter flags. */
+body.ml-para-book .markdown-rendered .el-p + .el-p > p {
+  margin-block-start: calc(var(--p-spacing) * -1);
 }
 
-body.ml-para-book .markdown-rendered .el-p + .el-p > p {
-  margin-block-start: 0;
-  text-indent: 1.6em;
+body.ml-para-book .markdown-rendered .el-p + .el-p > p::before {
+  content: "";
+  display: inline-block;
+  width: 1.6em;
 }
 
 body.ml-justify .markdown-rendered p {

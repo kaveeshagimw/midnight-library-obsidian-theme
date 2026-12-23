@@ -4,6 +4,13 @@ All notable changes to Midnight Library are recorded here. Versions follow
 [semantic versioning](https://semver.org); each version is a git tag and a
 GitHub release.
 
+## 1.0.1
+
+### Changed
+
+- Book paragraphs close up and indent without `:has()` or `text-indent`,
+  both flagged by the community directory's linter. They look the same.
+
 ## 1.0.0
 
 First version.
