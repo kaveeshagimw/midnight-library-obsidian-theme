@@ -3,7 +3,11 @@
 | File | Purpose |
 | --- | --- |
 | `screenshot.png` | **512x288.** The community directory listing image. Regenerate it with `scripts/screenshot.ps1`. |
-| `gallery-reading.png` | Dark: title, headings and an extract. Source of `screenshot.png`. |
+| `gallery-reading.png` | Dark: title, properties, prose, H1 and H2, bookmark ribbon. Source of `screenshot.png` (cropped to the note column). |
+| `gallery-extracts.png` | Dark: minor headings and two extracts (Live Preview; the deckled edge and folio show in Reading view). |
+| `gallery-tables.png` | Dark: lists, checklist, table, code, footnote. |
+| `gallery-callouts.png` | Dark: bookplate and reading callouts. |
+| `gallery-graph.png` | Dark: graph view in the gilt frame. |
 
 Raw captures (`Screenshot *.png`) are git-ignored; only renamed copies are
 committed.
@@ -18,3 +22,6 @@ committed.
    ```powershell
    .\scripts\screenshot.ps1 -Source images/gallery-reading.png -Top 50
    ```
+
+   The committed `screenshot.png` was instead cropped by hand to the note
+   column, so the text stays legible at 512x288.

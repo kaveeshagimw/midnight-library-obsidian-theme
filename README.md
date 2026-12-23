@@ -2,7 +2,28 @@
 
 A sophisticated, reading-focused theme for [Obsidian](https://obsidian.md). It has dark espresso surfaces, burgundy and antique gold accents, and elegant serif type that's easy on the eyes after dark. Blockquotes look like passages cut from old books.
 
-<!-- Screenshots go here once they are taken; see images/README.md. -->
+![Midnight Library](./images/gallery-reading.png)
+
+<details>
+<summary>More screenshots</summary>
+
+**Headings and extracts**
+
+![Headings and extracts](./images/gallery-extracts.png)
+
+**Lists, a book-style table and code**
+
+![Lists, a book-style table and code](./images/gallery-tables.png)
+
+**Bookplate and reading callouts**
+
+![Bookplate and reading callouts](./images/gallery-callouts.png)
+
+**Graph view: the index of the library**
+
+![Graph view: the index of the library](./images/gallery-graph.png)
+
+</details>
 
 ## What it looks like
 
